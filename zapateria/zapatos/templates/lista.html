@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zapatería</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Sistema de Gestión de Zapatos</h1>
+
+    <table>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Talla</th>
+            <th>Color</th>
+            <th>Precio</th>
+            <th>Tipo</th>
+        </tr>
+
+        {% for zapato in zapatos %}
+
+        <tr>
+            <td>{{ zapato.nombre }}</td>
+            <td>{{ zapato.marca }}</td>
+            <td>{{ zapato.talla }}</td>
+            <td>{{ zapato.color }}</td>
+            <td>${{ zapato.precio }}</td>
+            <td>{{ zapato.tipo }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
